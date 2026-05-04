@@ -15,12 +15,12 @@ Cada fase tiene: objetivo, alcance (in-scope), no-alcance (out-of-scope), tareas
 - [x] Quitar `PATCH` y métodos no usados del proxy hasta que haya auth.
 - [x] Centralizar logging — sustituir `try { ... } catch { return null }` por un helper `logAndReturn(err, fallback)` que distingue 404 de 5xx.
 - [x] Añadir `metadataBase` en `layout.tsx`.
-- [ ] Crear `app/robots.ts` y `app/sitemap.ts` (sitemap dinámico desde slugs Odoo).
-- [ ] Borrar SVGs de plantilla en `public/` y los componentes muertos (`HorseTrail.tsx`, `ThermalTrailLazy.tsx`) si no se van a usar — o documentar por qué se conservan.
-- [ ] Añadir scripts `typecheck`, `format` (prettier) al `package.json`.
-- [ ] README real (qué es, cómo correrlo, variables de entorno, deploy).
-- [ ] Confirmar/definir Tailwind theme: `--color-platinum`, `--color-thermal-hot/mid/cold/core` en `globals.css` (`@theme inline`). Verificar que las clases `text-platinum`, `bg-thermal-cold`, etc., realmente resuelvan.
-- [ ] CI mínimo: GitHub Actions con `lint` + `typecheck` + `build` en cada PR.
+- [x] Crear `app/robots.ts` y `app/sitemap.ts` (sitemap dinámico desde slugs Odoo).
+- [x] Borrar SVGs de plantilla en `public/` y los componentes muertos (`HorseTrail.tsx`, `ThermalTrailLazy.tsx`) si no se van a usar — o documentar por qué se conservan.
+- [x] Añadir scripts `typecheck`, `format` (prettier) al `package.json`.
+- [x] README real (qué es, cómo correrlo, variables de entorno, deploy).
+- [x] Confirmar/definir Tailwind theme: `--color-platinum`, `--color-thermal-hot/mid/cold/core` en `globals.css` (`@theme inline`). Verificar que las clases `text-platinum`, `bg-thermal-cold`, etc., realmente resuelvan.
+- [x] CI mínimo: GitHub Actions con `lint` + `typecheck` + `build` en cada PR.
 
 **Criterio de aceptación:** `npm run build` pasa sin warnings; el proxy rechaza paths arbitrarios; un humano nuevo puede levantar el proyecto leyendo el README.
 

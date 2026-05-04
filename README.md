@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Forbidden Voices
 
-## Getting Started
+Forbidden Voices es la plataforma web de un sello discografico independiente del ecosistema Zorakode. El MVP combina una landing experiencial de marca, paginas publicas por artista y la base tecnica para conectar catalogo, onboarding y merch con Odoo 19 Headless.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS v4
+- Framer Motion
+- Zod
+- Odoo 19 Headless via `/api/v2/*`
+
+## Setup
+
+```bash
+npm install
+cp .env.local.example .env.local
+npm run dev
+```
+
+Abre `http://localhost:3000`.
+
+## Variables de entorno
+
+```bash
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ODOO_BASE_URL=https://tu-odoo.ejemplo.com
+ODOO_API_KEY=tu_api_key_aqui
+NEXTAUTH_SECRET=genera_con_openssl_rand_base64_32
+NEXTAUTH_URL=http://localhost:3000
+```
+
+`ODOO_API_KEY` es solo server-side. No debe usarse en componentes cliente ni exponerse con prefijo `NEXT_PUBLIC_`.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm run build
+npm run format
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Odoo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El cliente server-side vive en `src/lib/odoo`. El proxy publico esta en `src/app/api/odoo/[...path]/route.ts` y solo permite endpoints de catalogo en modo `GET`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `artists`
+- `artists/{slug}`
+- `artists/{id}/albums`
+- `products`
 
-## Learn More
+Las mutaciones quedan bloqueadas hasta que exista Auth.js y validacion de ownership.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configura las variables de entorno en Vercel o en el proveedor elegido. La URL publica debe quedar en `NEXT_PUBLIC_SITE_URL` para metadata, sitemap y robots.
