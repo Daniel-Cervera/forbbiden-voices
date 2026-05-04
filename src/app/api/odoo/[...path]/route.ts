@@ -45,17 +45,42 @@ async function proxyGetToOdoo(req: NextRequest, pathSegments: string[]): Promise
     },
   });
 
+  const responseBody = await res.text();
+
+  if (!res.ok) {
+    logUpstreamResponse(allowedPath, res.status, responseBody);
+  }
+
   const headers = new Headers();
   const contentType = res.headers.get("content-type");
-
   if (contentType) {
     headers.set("content-type", contentType);
   }
 
-  return new NextResponse(await res.text(), {
+  return new NextResponse(responseBody, {
     status: res.status,
     headers,
   });
+}
+
+function logUpstreamResponse(path: string, status: number, body: string) {
+  const details = {
+    path,
+    status,
+    body: body.slice(0, 500),
+  };
+
+  if (status === 404) {
+    console.info("[Odoo Proxy] Upstream resource not found", details);
+    return;
+  }
+
+  if (status >= 500) {
+    console.error("[Odoo Proxy] Upstream server error", details);
+    return;
+  }
+
+  console.warn("[Odoo Proxy] Upstream request failed", details);
 }
 
 function getAllowedOdooPath(pathSegments: string[]): string | null {

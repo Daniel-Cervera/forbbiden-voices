@@ -13,7 +13,7 @@ Cada fase tiene: objetivo, alcance (in-scope), no-alcance (out-of-scope), tareas
 **Tareas:**
 - [x] Cerrar el proxy `api/odoo/[...path]/route.ts`: allowlist de paths permitidos (`artists`, `artists/{slug}`, `artists/{id}/albums`, `products`); rechazar el resto con 403.
 - [x] Quitar `PATCH` y métodos no usados del proxy hasta que haya auth.
-- [ ] Centralizar logging — sustituir `try { ... } catch { return null }` por un helper `logAndReturn(err, fallback)` que distingue 404 de 5xx.
+- [x] Centralizar logging — sustituir `try { ... } catch { return null }` por un helper `logAndReturn(err, fallback)` que distingue 404 de 5xx.
 - [ ] Añadir `metadataBase` en `layout.tsx`.
 - [ ] Crear `app/robots.ts` y `app/sitemap.ts` (sitemap dinámico desde slugs Odoo).
 - [ ] Borrar SVGs de plantilla en `public/` y los componentes muertos (`HorseTrail.tsx`, `ThermalTrailLazy.tsx`) si no se van a usar — o documentar por qué se conservan.
